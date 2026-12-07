@@ -36,7 +36,12 @@ jobs:
       - name: Build web app
         env:
           VITE_CONVEX_URL: ${{ secrets.VITE_CONVEX_URL }}
-        run: bunx vite build
+        run: |
+  bunx vite build
+  if [ -f dist/client/index.html ]; then
+    cp -a dist/client/. dist/
+  fi
+  test -f dist/index.html
 
       - name: Prepare Android
         run: |
